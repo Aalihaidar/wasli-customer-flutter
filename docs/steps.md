@@ -160,10 +160,13 @@ next to it. A line is ticked in the pull request that comes after the event, bec
   (2026-11-23, PR #18, Build run 45142987576: Detect and Web passed; the Android jobs, signed, iOS and draft release
   were skipped. PR #19, which changed `pubspec.yaml`, ran the Android jobs too, as the rules say)
 - [x] (d) The merge into `develop` starts no Build run (2026-11-19, merge of PR #13: no run on `2809d17`)
-- [ ] (e) Build → Run workflow from `develop` with `staging` works and refreshes the draft "Staging"
+- [x] (e) Build → Run workflow from `develop` with `staging` works and refreshes the draft "Staging" (2026-11-27, Build
+  run 45969862527 on `320fe9d`: Web, signed Android and the draft release passed)
 - [ ] (f) `production` from `develop`, or `staging` from a topic branch, fails at once with the "Wrong branch" message
-- [ ] (g) The release pull request (`develop` → `main`) runs CI only
-- [ ] (h) The merge into `main` runs exactly one Build and refreshes the draft release `v<version>`
+- [x] (g) The release pull request (`develop` → `main`) runs CI only (2026-12-05, PR #44: CI, CodeQL and PR labels ran,
+  no Build)
+- [x] (h) The merge into `main` runs exactly one Build and refreshes the draft release `v<version>` (2026-12-05, merge of
+  PR #44, Build run 47492983521, the only one on `a2972f3`: Web, signed Android and the draft release passed)
 
 ### iOS flavors (needs a Mac)
 
