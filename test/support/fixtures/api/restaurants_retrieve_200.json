@@ -7,12 +7,7 @@
   "latitude": 25.2048,
   "longitude": 55.2708,
   "currency": "AED",
-  "parking_lot": {
-    "name": "Demo Plaza parking",
-    "latitude": 25.2046,
-    "longitude": 55.2706,
-    "radius_m": 150
-  },
+  "service_radius_m": 500,
   "menu_images": [
     {
       "image_url": "https://media.example.com/menus/demo-cafe-1.jpg",
@@ -30,6 +25,7 @@
       "id": "a1b2c3d4-0001-4a5b-8c9d-0e1f2a3b4c01",
       "name_en": "Drinks",
       "name_ar": "المشروبات",
+      "image_url": "https://media.example.com/categories/drinks.jpg",
       "items": [
         {
           "id": "a1b2c3d4-0002-4a5b-8c9d-0e1f2a3b4c02",
@@ -80,6 +76,14 @@
           "option_groups": []
         }
       ]
+    },
+    {
+      "id": "a1b2c3d4-0007-4a5b-8c9d-0e1f2a3b4c07",
+      "parent_id": "a1b2c3d4-0001-4a5b-8c9d-0e1f2a3b4c01",
+      "name_en": "Cold drinks",
+      "name_ar": "المشروبات الباردة",
+      "image_url": null,
+      "items": []
     }
   ]
 }

@@ -1,0 +1,643 @@
+{
+  "@@locale": "en",
+  "appTitle": "Wasli",
+  "@appTitle": {
+    "description": "The name of the app, shown in the browser tab and the task switcher. A brand name: it stays in Latin letters in every language."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings page."
+  },
+  "settingsOpenTooltip": "Settings",
+  "@settingsOpenTooltip": {
+    "description": "Tooltip and screen-reader label of the button that opens the settings page."
+  },
+  "settingsLanguageTitle": "Language",
+  "@settingsLanguageTitle": {
+    "description": "Heading of the language section of the settings page, above the list of languages."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "The name of English, written in English. Every language is named in its own language so that a customer finds theirs, so this text is the same in every translation."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "The name of Arabic, written in Arabic. Every language is named in its own language so that a customer finds theirs, so this text is the same in every translation."
+  },
+  "notFoundTitle": "Page not found",
+  "@notFoundTitle": {
+    "description": "Heading of the page shown when the address does not match any page of the app."
+  },
+  "notFoundMessage": "The page you opened does not exist or has moved.",
+  "@notFoundMessage": {
+    "description": "Explanation under the heading of the page-not-found page."
+  },
+  "notFoundAction": "Go to the start page",
+  "@notFoundAction": {
+    "description": "Label of the button on the page-not-found page that goes back to the start page."
+  },
+  "failureOffline": "You are offline. Check your connection and try again.",
+  "@failureOffline": {
+    "description": "Shown when a request could not reach the server because the device has no connection."
+  },
+  "failureTimeout": "The server took too long to answer. Please try again.",
+  "@failureTimeout": {
+    "description": "Shown when the server did not answer in time."
+  },
+  "failureThrottled": "Too many requests. Please wait a moment and try again.",
+  "@failureThrottled": {
+    "description": "Shown when the server asked the app to slow down (too many requests)."
+  },
+  "failureSessionEnded": "Your session has ended. Please sign in again.",
+  "@failureSessionEnded": {
+    "description": "Shown when the server no longer accepts the customer's sign-in."
+  },
+  "failureGeneric": "Something went wrong. Please try again.",
+  "@failureGeneric": {
+    "description": "Shown for any failure the app has no more specific text for."
+  },
+  "failureReference": "Reference: {requestId}",
+  "@failureReference": {
+    "description": "A short line under an error that gives the request reference the customer can quote to support. The reference is a code made of Latin letters and digits.",
+    "placeholders": {
+      "requestId": {
+        "type": "String",
+        "example": "3f9a1c2e"
+      }
+    }
+  },
+  "serverStatusLoading": "Contacting the server…",
+  "@serverStatusLoading": {
+    "description": "Status line on the start page while the app reads the server's settings. The server can take up to a minute to wake up."
+  },
+  "serverStatusWaking": "Waking up the server, this can take up to a minute…",
+  "@serverStatusWaking": {
+    "description": "Status line that replaces the \"Contacting the server\" line when the server has not answered after a few seconds. A sleeping server needs up to a minute to start."
+  },
+  "serverStatusAssistantOn": "Server connected ({stage}). The assistant is on.",
+  "@serverStatusAssistantOn": {
+    "description": "Status line on the start page of a test build when the server answered and the ordering assistant is available. The stage is a technical word such as staging.",
+    "placeholders": {
+      "stage": {
+        "type": "String",
+        "example": "staging"
+      }
+    }
+  },
+  "serverStatusAssistantOff": "Server connected ({stage}). The assistant is off.",
+  "@serverStatusAssistantOff": {
+    "description": "Status line on the start page of a test build when the server answered and the ordering assistant is not available. The stage is a technical word such as staging.",
+    "placeholders": {
+      "stage": {
+        "type": "String",
+        "example": "staging"
+      }
+    }
+  },
+  "serverStatusRetry": "Try again",
+  "@serverStatusRetry": {
+    "description": "Label of the button under a failed server status line that tries the call again."
+  },
+  "configErrorTitle": "The app is not set up",
+  "@configErrorTitle": {
+    "description": "Heading of the page shown instead of the app when this build has a configuration problem."
+  },
+  "configErrorMessage": "This version of the app has a configuration problem. Please try again later.",
+  "@configErrorMessage": {
+    "description": "Explanation under the heading of the configuration-problem page."
+  },
+  "signUpTitle": "Create your account",
+  "@signUpTitle": {
+    "description": "Title of the sign-up page and its top bar."
+  },
+  "signUpNameLabel": "Full name",
+  "@signUpNameLabel": {
+    "description": "Label above the full-name field on the sign-up page."
+  },
+  "signUpContactLabel": "Email or phone number",
+  "@signUpContactLabel": {
+    "description": "Label above the field where the customer types either an email address or a phone number to sign up."
+  },
+  "signUpContactHelper": "We send a 6-digit code to confirm it.",
+  "@signUpContactHelper": {
+    "description": "Hint under the email-or-phone field on the sign-up page."
+  },
+  "signUpPasswordLabel": "Password",
+  "@signUpPasswordLabel": {
+    "description": "Label above the password field on the sign-up page."
+  },
+  "passwordShow": "Show password",
+  "@passwordShow": {
+    "description": "Tooltip and screen-reader label of the button that shows the typed password."
+  },
+  "passwordHide": "Hide password",
+  "@passwordHide": {
+    "description": "Tooltip and screen-reader label of the button that hides the typed password."
+  },
+  "signUpSubmit": "Create account",
+  "@signUpSubmit": {
+    "description": "Label of the button that creates the account, on the sign-up page and on the start page."
+  },
+  "fieldRequired": "This field is required.",
+  "@fieldRequired": {
+    "description": "Message under a form field the customer left empty."
+  },
+  "signUpAccountExists": "An account with this email or phone number already exists.",
+  "@signUpAccountExists": {
+    "description": "Shown on the sign-up page when the server says the email or phone number belongs to another account."
+  },
+  "signUpPasswordRejected": "This password is not accepted. Choose another one.",
+  "@signUpPasswordRejected": {
+    "description": "Shown on the sign-up page when the server refuses the password (too short, too common, and so on)."
+  },
+  "signUpCheckFields": "Check the details and try again.",
+  "@signUpCheckFields": {
+    "description": "Shown on the sign-up page or the code page when the server refuses the input for a reason the app has no specific text for."
+  },
+  "verifyTitle": "Enter the code",
+  "@verifyTitle": {
+    "description": "Title of the page where the customer types the 6-digit code."
+  },
+  "verifyBody": "We sent a 6-digit code to {identifier}.",
+  "@verifyBody": {
+    "description": "Explains where the code went. The identifier is the customer's email address or phone number.",
+    "placeholders": {
+      "identifier": {
+        "type": "String",
+        "description": "The email address or phone number the code was sent to."
+      }
+    }
+  },
+  "verifyCodeLabel": "6-digit code",
+  "@verifyCodeLabel": {
+    "description": "Label above the field where the customer types the 6-digit code."
+  },
+  "verifySubmit": "Confirm",
+  "@verifySubmit": {
+    "description": "Label of the button that sends the 6-digit code."
+  },
+  "verifyResend": "Send a new code",
+  "@verifyResend": {
+    "description": "Label of the button that asks for a new code, when it can be used."
+  },
+  "verifyResendIn": "Send a new code in {time}",
+  "@verifyResendIn": {
+    "description": "Label of the disabled button that asks for a new code while the customer must still wait. The time is minutes and seconds such as 0:42.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "description": "The time left to wait, for example 0:42."
+      }
+    }
+  },
+  "verifyCodeInvalid": "That code is not correct. Check it and try again.",
+  "@verifyCodeInvalid": {
+    "description": "Shown when the server says the 6-digit code is wrong."
+  },
+  "verifyCodeExpired": "This code has expired. Send a new one.",
+  "@verifyCodeExpired": {
+    "description": "Shown when the 6-digit code is no longer valid."
+  },
+  "verifyTooManyAttempts": "Too many wrong attempts. Send a new code.",
+  "@verifyTooManyAttempts": {
+    "description": "Shown when the server has stopped accepting guesses for this code."
+  },
+  "signInTitle": "Sign in",
+  "@signInTitle": {
+    "description": "Title of the sign-in page and its top bar."
+  },
+  "signInIdentifierLabel": "Email or phone number",
+  "@signInIdentifierLabel": {
+    "description": "Label above the field where the customer types the email address or phone number they signed up with."
+  },
+  "signInPasswordLabel": "Password",
+  "@signInPasswordLabel": {
+    "description": "Label above the password field on the sign-in page."
+  },
+  "signInSubmit": "Sign in",
+  "@signInSubmit": {
+    "description": "Label of the button that signs in, on the sign-in page and on the start page."
+  },
+  "signInWrongCredentials": "The email, phone number or password is not correct.",
+  "@signInWrongCredentials": {
+    "description": "Shown when the server refuses the sign-in. It does not say which part was wrong."
+  },
+  "signInPermissionDenied": "This account cannot be used to sign in.",
+  "@signInPermissionDenied": {
+    "description": "Shown when the server says the account is not allowed to sign in, for example a blocked account."
+  },
+  "signInGoToSignUp": "New here? Create an account",
+  "@signInGoToSignUp": {
+    "description": "Label of the link under the sign-in form that opens the sign-up page."
+  },
+  "signUpGoToSignIn": "Already have an account? Sign in",
+  "@signUpGoToSignIn": {
+    "description": "Label of the link under the sign-up form that opens the sign-in page."
+  },
+  "settingsAccountTitle": "Account",
+  "@settingsAccountTitle": {
+    "description": "Heading of the account section on the settings page."
+  },
+  "settingsSignedOutBody": "Sign in to place orders and manage your details.",
+  "@settingsSignedOutBody": {
+    "description": "Text in the account section of the settings when nobody is signed in, above the sign-in and create-account buttons."
+  },
+  "settingsSignOut": "Sign out",
+  "@settingsSignOut": {
+    "description": "Label of the button in the settings that signs the customer out of this device."
+  },
+  "accountEmailLabel": "Email",
+  "@accountEmailLabel": {
+    "description": "Label above the customer's email address in the account section."
+  },
+  "accountPhoneLabel": "Phone",
+  "@accountPhoneLabel": {
+    "description": "Label above the customer's phone number in the account section."
+  },
+  "accountVerified": "Verified",
+  "@accountVerified": {
+    "description": "Badge next to an email or phone number that was confirmed with a code."
+  },
+  "accountNotVerified": "Not verified",
+  "@accountNotVerified": {
+    "description": "Badge next to an email or phone number that was not confirmed with a code yet."
+  },
+  "accountRetry": "Try again",
+  "@accountRetry": {
+    "description": "Label of the button that reads the customer's details again after they could not be loaded."
+  },
+  "accountAddEmail": "Add an email address",
+  "@accountAddEmail": {
+    "description": "Label of the button in the account section that adds an email address to an account that has only a phone number."
+  },
+  "accountAddPhone": "Add a phone number",
+  "@accountAddPhone": {
+    "description": "Label of the button in the account section that adds a phone number to an account that has only an email address."
+  },
+  "accountAddPhoneHint": "Confirm a phone number before you place your first order.",
+  "@accountAddPhoneHint": {
+    "description": "Hint under the add-a-phone-number button: a customer who signed up with an email must confirm a phone before the first order."
+  },
+  "addContactEmailTitle": "Add an email address",
+  "@addContactEmailTitle": {
+    "description": "Title of the page where the customer adds an email address."
+  },
+  "addContactPhoneTitle": "Add a phone number",
+  "@addContactPhoneTitle": {
+    "description": "Title of the page where the customer adds a phone number."
+  },
+  "addContactEmailLabel": "Email address",
+  "@addContactEmailLabel": {
+    "description": "Label above the field where the customer types the email address to add."
+  },
+  "addContactPhoneLabel": "Phone number",
+  "@addContactPhoneLabel": {
+    "description": "Label above the field where the customer types the phone number to add."
+  },
+  "addContactSubmit": "Send code",
+  "@addContactSubmit": {
+    "description": "Label of the button that sends the confirmation code to the contact being added."
+  },
+  "addContactTaken": "This email address or phone number is already used by another account.",
+  "@addContactTaken": {
+    "description": "Shown when the contact the customer is adding belongs to another account."
+  },
+  "addContactAlreadySet": "This kind of contact is already on your account.",
+  "@addContactAlreadySet": {
+    "description": "Shown when the account already has the kind of contact the customer is adding; a contact that is set is never replaced."
+  },
+  "signInForgotPassword": "Forgot your password?",
+  "@signInForgotPassword": {
+    "description": "Label of the link under the sign-in form that opens the password reset."
+  },
+  "forgotTitle": "Reset your password",
+  "@forgotTitle": {
+    "description": "Title of the page where a customer resets a forgotten password."
+  },
+  "forgotBody": "Enter the email or phone number of your account. If there is an account for it, we send a 6-digit code.",
+  "@forgotBody": {
+    "description": "Explanation above the field where the customer types the email or phone number of the account whose password they forgot. It does not say whether the account exists."
+  },
+  "forgotSendCode": "Send code",
+  "@forgotSendCode": {
+    "description": "Label of the button that asks for a password-reset code."
+  },
+  "forgotCodeBody": "If there is an account for {identifier}, we sent it a 6-digit code. Enter the code and a new password.",
+  "@forgotCodeBody": {
+    "description": "Explanation above the code and new-password fields of the password reset. {identifier} is the email or phone number the customer typed; it does not say whether the account exists.",
+    "placeholders": {
+      "identifier": {
+        "type": "String",
+        "example": "sara@example.com"
+      }
+    }
+  },
+  "forgotNewPasswordLabel": "New password",
+  "@forgotNewPasswordLabel": {
+    "description": "Label above the field where the customer types the new password."
+  },
+  "forgotSubmit": "Change password",
+  "@forgotSubmit": {
+    "description": "Label of the button that sets the new password."
+  },
+  "forgotDoneTitle": "Your password was changed",
+  "@forgotDoneTitle": {
+    "description": "Heading shown when the password reset succeeded."
+  },
+  "forgotDoneBody": "You were signed out on every device. Sign in with your new password.",
+  "@forgotDoneBody": {
+    "description": "Text under the heading shown when the password reset succeeded; the server signs the customer out of every device."
+  },
+  "startLocationTitle": "Find restaurants near you",
+  "@startLocationTitle": {
+    "description": "Heading of the explanation on the start page, shown before the app asks for the customer's location."
+  },
+  "startLocationBody": "We use your location to show the restaurants around you, so you can order from your car. Your browser or phone will ask you to allow it.",
+  "@startLocationBody": {
+    "description": "Text under the heading of the location explanation on the start page. It explains why the app needs the position before the system asks."
+  },
+  "startLocationAllow": "Use my location",
+  "@startLocationAllow": {
+    "description": "Label of the button under the location explanation. Pressing it shows the system's permission prompt."
+  },
+  "startLocationQrHint": "At the restaurant? Scan its QR code to start your order without sharing your location.",
+  "@startLocationQrHint": {
+    "description": "Hint shown with the location explanation and with every location problem: a customer who is at the restaurant can scan its QR code instead of sharing the position. QR stays in Latin letters."
+  },
+  "startLocationFinding": "Finding your location…",
+  "@startLocationFinding": {
+    "description": "Message shown on the start page while the app reads what the customer decided about location and while it waits for the position."
+  },
+  "startProblemDeniedTitle": "Location is not allowed",
+  "@startProblemDeniedTitle": {
+    "description": "Heading shown on the start page when the customer refused to share their location."
+  },
+  "startProblemDeniedBody": "Without your location we cannot show the restaurants around you. You can try again, or scan the QR code at the restaurant.",
+  "@startProblemDeniedBody": {
+    "description": "Text under the heading when the customer refused location but the system can still ask again."
+  },
+  "startProblemBlockedBody": "Location is blocked for this app. Allow it in your browser or phone settings, then try again, or scan the QR code at the restaurant.",
+  "@startProblemBlockedBody": {
+    "description": "Text under the heading when the customer refused location for good, so only the browser or phone settings can change it."
+  },
+  "startProblemOffTitle": "Location is turned off",
+  "@startProblemOffTitle": {
+    "description": "Heading shown on the start page when location is turned off on the device."
+  },
+  "startProblemOffBody": "Turn on location on your device, then try again.",
+  "@startProblemOffBody": {
+    "description": "Text under the heading when location is turned off on the device."
+  },
+  "startProblemFailedTitle": "We could not find you",
+  "@startProblemFailedTitle": {
+    "description": "Heading shown on the start page when allowed location did not give a position (a weak signal, a platform error)."
+  },
+  "startProblemFailedBody": "Your position did not arrive in time. Move to a place with a better signal and try again.",
+  "@startProblemFailedBody": {
+    "description": "Text under the heading when the position could not be read."
+  },
+  "startTryAgain": "Try again",
+  "@startTryAgain": {
+    "description": "Label of the button on the start page that checks the location or loads the restaurants again."
+  },
+  "startOpenSettings": "Open settings",
+  "@startOpenSettings": {
+    "description": "Label of the button on the start page that opens the phone's settings for the app, where location can be allowed."
+  },
+  "startListTitle": "Restaurants near you",
+  "@startListTitle": {
+    "description": "Heading above the list of restaurants on the start page."
+  },
+  "startRefreshTooltip": "Refresh the list",
+  "@startRefreshTooltip": {
+    "description": "Tooltip and screen-reader label of the button that reads the position and the restaurants again."
+  },
+  "startRestaurantOpen": "Open",
+  "@startRestaurantOpen": {
+    "description": "Label of the pill on a restaurant that can take an order now."
+  },
+  "startRestaurantClosed": "Closed",
+  "@startRestaurantClosed": {
+    "description": "Label of the pill on a restaurant that cannot take an order now."
+  },
+  "startRestaurantDistance": "{distance} away",
+  "@startRestaurantDistance": {
+    "description": "Line on a restaurant that says how far it is from the customer. The distance is already formatted with its unit, such as 120 m or 1.2 km.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "120 m"
+      }
+    }
+  },
+  "startLoadingRestaurants": "Loading restaurants",
+  "@startLoadingRestaurants": {
+    "description": "Screen-reader label of the placeholder rows shown while the list of restaurants loads."
+  },
+  "startEmptyNearest": "No restaurant serves your spot yet. The closest is {name}, {distance} away.",
+  "@startEmptyNearest": {
+    "description": "Shown instead of the list when no restaurant serves the customer's position but one exists further away. The distance is already formatted with its unit.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Demo Cafe"
+      },
+      "distance": {
+        "type": "String",
+        "example": "2.4 km"
+      }
+    }
+  },
+  "startEmptyNearestRadius": "It serves cars within {distance}.",
+  "@startEmptyNearestRadius": {
+    "description": "Second sentence of the empty state, shown only when the closest restaurant limits how far from it cars are served. The distance is already formatted with its unit.",
+    "placeholders": {
+      "distance": {
+        "type": "String",
+        "example": "500 m"
+      }
+    }
+  },
+  "startEmptyNone": "No restaurants are available near you yet.",
+  "@startEmptyNone": {
+    "description": "Shown instead of the list when no restaurant serves the customer's position and none is known at all."
+  },
+  "startSimulateAtRestaurant": "Simulate: I''m at the restaurant",
+  "@startSimulateAtRestaurant": {
+    "description": "Test-build button shown under the empty state. It looks for restaurants as if the customer stood at the closest one."
+  },
+  "startSimulatedNotice": "You are using a simulated position.",
+  "@startSimulatedNotice": {
+    "description": "Test-build notice shown above the list while the position is simulated."
+  },
+  "startUseRealLocation": "Use my real location",
+  "@startUseRealLocation": {
+    "description": "Test-build button that goes back from a simulated position to the device's own position."
+  },
+  "restaurantLoading": "Loading the restaurant",
+  "@restaurantLoading": {
+    "description": "Screen-reader label of the spinner shown while the page of a restaurant loads."
+  },
+  "restaurantUnavailableTitle": "This restaurant is not available",
+  "@restaurantUnavailableTitle": {
+    "description": "Heading shown on the page of a restaurant that does not exist or is not active."
+  },
+  "restaurantUnavailableBody": "The link may be old, or the restaurant is not taking orders right now.",
+  "@restaurantUnavailableBody": {
+    "description": "Text under the heading when a restaurant's page cannot be found, for example from an old link or QR code."
+  },
+  "chatSignInTitle": "Sign in to order",
+  "@chatSignInTitle": {
+    "description": "Heading of the card that replaces the chat for a customer who is not signed in."
+  },
+  "chatSignInBody": "An order needs an account, so the restaurant can reach you. Sign in or create one, then you come back here.",
+  "@chatSignInBody": {
+    "description": "Text under the heading of the sign-in card shown instead of the chat."
+  },
+  "chatComposerHint": "Type your order",
+  "@chatComposerHint": {
+    "description": "Placeholder of the text field where the customer types in the chat."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "Tooltip and screen-reader label of the button that sends the typed message."
+  },
+  "chatSending": "Sending…",
+  "@chatSending": {
+    "description": "Small text under a message of the customer while it is being sent."
+  },
+  "chatNotSent": "Not sent",
+  "@chatNotSent": {
+    "description": "Small text under a message of the customer that could not be sent."
+  },
+  "chatRetry": "Retry",
+  "@chatRetry": {
+    "description": "Label of the button that sends a message again after it failed."
+  },
+  "chatOrderAgain": "Start a new order",
+  "@chatOrderAgain": {
+    "description": "Label of the button shown after the order was sent; it starts a new conversation with the restaurant."
+  },
+  "chatSummaryLine": "{quantity} × {name}",
+  "@chatSummaryLine": {
+    "description": "One line of an order: how many and the item's name. The multiplication sign stays between them in every language.",
+    "placeholders": {
+      "quantity": {
+        "type": "String",
+        "example": "2"
+      },
+      "name": {
+        "type": "String",
+        "example": "Latte"
+      }
+    }
+  },
+  "chatSummaryTotal": "Total",
+  "@chatSummaryTotal": {
+    "description": "Label of the total price of the order, VAT included, under the lines of the order."
+  },
+  "chatReviewParking": "Parking",
+  "@chatReviewParking": {
+    "description": "Label of the parking place in the final review of the order."
+  },
+  "chatReviewPlate": "Plate",
+  "@chatReviewPlate": {
+    "description": "Label of the car's plate number in the final review of the order."
+  },
+  "chatReviewModel": "Car",
+  "@chatReviewModel": {
+    "description": "Label of the car's model in the final review of the order."
+  },
+  "chatReviewColour": "Colour",
+  "@chatReviewColour": {
+    "description": "Label of the car's colour in the final review of the order."
+  },
+  "chatReviewNote": "Note",
+  "@chatReviewNote": {
+    "description": "Label of the customer's note for the restaurant in the final review of the order."
+  },
+  "chatReviewLocation": "Location",
+  "@chatReviewLocation": {
+    "description": "Label of whether the customer's position was shared, in the final review of the order."
+  },
+  "chatReviewLocationShared": "Shared",
+  "@chatReviewLocationShared": {
+    "description": "Value shown when the customer's position was shared with the restaurant."
+  },
+  "chatReviewLocationNotShared": "Not shared",
+  "@chatReviewLocationNotShared": {
+    "description": "Value shown when the customer's position was not shared; the restaurant decides without it."
+  },
+  "chatResultAccepted": "Confirmed",
+  "@chatResultAccepted": {
+    "description": "Heading of the banner that says the restaurant accepted the order."
+  },
+  "chatResultRejected": "Rejected",
+  "@chatResultRejected": {
+    "description": "Heading of the banner that says the restaurant rejected the order."
+  },
+  "chatResultReady": "Ready",
+  "@chatResultReady": {
+    "description": "Heading of the banner that says the restaurant has the order ready and is bringing it to the car."
+  },
+  "chatResultUpdate": "Order update",
+  "@chatResultUpdate": {
+    "description": "Heading of the banner for an answer about the order that this version of the app does not know; the server's sentence is shown under it."
+  },
+  "chatResultOrder": "Order #{number}",
+  "@chatResultOrder": {
+    "description": "The order's number, shown in the heading of the result banner. The number is written with Western digits.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "7"
+      }
+    }
+  },
+  "chatResultEta": "Ready in about {minutes} minutes",
+  "@chatResultEta": {
+    "description": "Wait time the restaurant gave when it accepted the order. The number is written with Western digits.",
+    "placeholders": {
+      "minutes": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "chatLocationTitle": "Share your location",
+  "@chatLocationTitle": {
+    "description": "Heading of the question, at the car step, whether the restaurant may have the customer's position."
+  },
+  "chatLocationBody": "The restaurant uses it to find your car. It is sent once, with your order, and only the restaurant that gets your order can see it.",
+  "@chatLocationBody": {
+    "description": "Explanation under the heading of the location question at the car step. It says why the position is needed and who can see it."
+  },
+  "chatLocationShare": "Share my location",
+  "@chatLocationShare": {
+    "description": "Label of the button that shows the system's permission prompt and sends the position."
+  },
+  "chatLocationNotNow": "Not now",
+  "@chatLocationNotNow": {
+    "description": "Label of the button that skips sharing the position; the restaurant decides without it."
+  },
+  "chatLocationSharing": "Sharing your location…",
+  "@chatLocationSharing": {
+    "description": "Message shown while the position is being read and sent."
+  },
+  "chatNoticePhone": "Your order was not sent yet. Confirm a phone number first, then press Yes, send again.",
+  "@chatNoticePhone": {
+    "description": "Notice shown when the server refuses to place the order because the customer has no confirmed phone number. The button label in the quotes is the server's own, so it may differ."
+  },
+  "chatNoticePhoneAction": "Confirm my phone number",
+  "@chatNoticePhoneAction": {
+    "description": "Label of the button in the notice that opens the page where the customer adds and confirms a phone number."
+  },
+  "chatNoticeRestarted": "This conversation expired, so we started a new one. Please send your order again.",
+  "@chatNoticeRestarted": {
+    "description": "Notice shown when the conversation had expired and the server started a new one; the last message was not stored."
+  },
+  "chatNoticeDismiss": "Dismiss",
+  "@chatNoticeDismiss": {
+    "description": "Tooltip and screen-reader label of the button that closes a notice."
+  }
+}

@@ -16,9 +16,9 @@ Android, iOS and web.
 
 | Component | Version |
 | --- | --- |
-| Flutter | 3.50.0 (stable) |
+| Flutter | 3.50.1 (stable) |
 | Dart | 3.14.0 |
-| Dev container image | `alihaidar199527/flutter-devcontainer:flutter-3.50.0.1` |
+| Dev container image | `alihaidar199527/flutter-devcontainer:flutter-3.50.1.1` |
 | Node.js (git tooling) | 24 |
 | pnpm | 12.21.0 |
 | Husky | 9.1.7 |

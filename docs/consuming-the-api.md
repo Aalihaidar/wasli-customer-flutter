@@ -145,33 +145,30 @@ token with the same read-only *Contents* access to the backend repository only, 
 
 ### Never hard-code the base URL
 
-The URL differs per environment, so it is a build-time value. Read it with
-`String.fromEnvironment` and give it to Dio:
+The URL differs per environment, so it is a build-time value. `AppEnvironment` (`core/config`) reads it once with
+`String.fromEnvironment` and the app gives it to Dio:
 
 ```dart
-// lib/core/api_client.dart: your code, outside the generated lib/api
-import 'package:dio/dio.dart';
-
-import '../api/rest_client.dart'; // generated; check the file name in lib/api
-
-const _baseUrl = String.fromEnvironment('API_BASE_URL');
-
-RestClient createApiClient(Interceptor authInterceptor) {
-  assert(_baseUrl.isNotEmpty, 'Run with --dart-define=API_BASE_URL=...');
-  final dio = Dio(BaseOptions(baseUrl: _baseUrl))
-    ..interceptors.add(authInterceptor);
-  return RestClient(dio);
-}
+// lib/core/network/dio_factory.dart: this app's code, outside the generated lib/api
+final dio = Dio(BaseOptions(baseUrl: environment.apiOrigin.toString()))
+  ..interceptors.add(AuthInterceptor(tokenStore: tokenStore, onSessionExpired: onSessionExpired));
 ```
+
+`API_BASE_URL` ends with `/api/v1` (`https://host/api/v1`), and the generated paths already start with `/api/v1`, so the
+client's base URL is the **origin** (`AppEnvironment.apiOrigin`, the value without that ending). Giving Dio the whole
+`API_BASE_URL` would send calls to `/api/v1/api/v1/...`. The app refuses to start, with a plain error page, when
+`API_BASE_URL` does not end with `/api/v1`. The token interceptor does not keep a list of public paths: the generated
+client puts each operation's `security` from the contract into `extra['openapi.security']`, and only an operation that
+names `customerAuth` gets the header.
 
 - **Staging and production builds.** `build.yml` already passes
   `--dart-define-from-file=env/<environment>.json` when the file exists. Put the public value
-  there, for example `env/staging.json`: `{"API_BASE_URL": "https://api.staging.example.com"}`.
+  there, for example `env/staging.json`: `{"API_BASE_URL": "https://api.staging.example.com/api/v1"}`.
   A value given with `--dart-define` is compiled into the app and can be read from it, so it
   must never hold a secret.
 - **Local runs.** Add the define to the arguments of your launch configurations in
-  `.vscode/launch.json` (next to `deviceId`): `"args": ["--dart-define=API_BASE_URL=http://10.0.2.2:8000"]`
-  for the Android emulator, and `"--dart-define=API_BASE_URL=http://localhost:8000"` for the web
+  `.vscode/launch.json` (next to `deviceId`): `"args": ["--dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1"]`
+  for the Android emulator, and `"--dart-define=API_BASE_URL=http://localhost:8000/api/v1"` for the web
   one (keep its `--web-port` and `--web-hostname` arguments).
 
 ### Reaching a backend that runs on your machine
@@ -181,12 +178,12 @@ dev container. So the backend (in its own dev container, with port 8000 publishe
 is reached through the host. `host.docker.internal` is only used for adb and is the wrong
 address for the API.
 
-| Where the app runs | Base URL | Also needed |
+| Where the app runs | `API_BASE_URL` | Also needed |
 | --- | --- | --- |
-| Android emulator on the host | `http://10.0.2.2:8000` (the emulator's alias for the host's loopback) | `10.0.2.2` in the backend's `ALLOWED_HOSTS`, and the cleartext exception below |
-| Browser on the host (`frunw`, port 8080) | `http://localhost:8000` | The app origin `http://localhost:8080` allowed by the backend's CORS settings, because the two ports are different origins |
-| A phone on your network | `http://<your host's LAN address>:8000` | The same as the emulator, and the host's firewall open for the port |
-| Staging, production | `https://...` | Nothing: HTTPS needs no exception |
+| Android emulator on the host | `http://10.0.2.2:8000/api/v1` (the emulator's alias for the host's loopback) | `10.0.2.2` in the backend's `ALLOWED_HOSTS`, and the cleartext exception below |
+| Browser on the host (`frunw`, port 8080) | `http://localhost:8000/api/v1` | The app origin `http://localhost:8080` allowed by the backend's CORS settings, because the two ports are different origins |
+| A phone on your network | `http://<your host's LAN address>:8000/api/v1` | The same as the emulator, and the host's firewall open for the port |
+| Staging, production | `https://.../api/v1` | Android: nothing, HTTPS needs no exception. A browser: its origin in the server's CORS list (the staging server also lists `http://localhost:8080`, for local tests only; CORS is a browser rule, so an emulator or a phone app is never blocked by it) |
 
 **Cleartext HTTP on Android.** Android blocks plain `http://` by default. Allow it for the
 local addresses in **debug builds only**, in the project's `android/` folder (created by
@@ -274,6 +271,10 @@ note.
   contract as `type: string, format: decimal`, so the generated model holds a `String`. Parse
   it into a decimal type (for example the `decimal` package) at the edge of the app, never into
   `double`, and format amounts for display only.
+- **An operation with two success codes.** When the contract lists more than one success status for one operation (opening a
+  conversation answers `200` for an existing one and `201` for a new one), the generated method may accept only the first: the
+  other status then arrives as a `DioException` that still carries the whole answer. Read it in the repository's `data/` layer
+  (`ChatRepositoryImpl.open` does) and keep a test with a fixture of that status; never edit `lib/api`.
 - **Tests and fixtures** use invented data only, never a copy of real responses.
 
 ## 7. Flutter web
