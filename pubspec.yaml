@@ -36,8 +36,8 @@ dev_dependencies:
     sdk: flutter
   json_serializable: ^6.15.2
   retrofit_generator: ^10.3.3
-  swagger_parser: ^2.3.0
-  very_good_analysis: ^11.0.0
+  swagger_parser: ^2.4.0
+  very_good_analysis: ^11.1.0
 
 flutter:
   # The flavor a plain `flutter run` uses. The environments are `staging` and `production`.

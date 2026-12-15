@@ -117,14 +117,14 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<ChatSnapshot> open(String slug, {required String languageCode, bool startNew = false}) {
     calls.add('open($startNew,$languageCode)');
-    return onOpen?.call(startNew) ?? Future.value(ChatSnapshot(conversation: conversation, messages: messages));
+    return onOpen?.call(startNew) ?? Future.syncValue(ChatSnapshot(conversation: conversation, messages: messages));
   }
 
   @override
   Future<ChatSnapshot> messagesAfter(String conversationId, int afterSeq) {
     calls.add('messagesAfter($afterSeq)');
     return onMessagesAfter?.call(afterSeq) ??
-        Future.value(
+        Future.syncValue(
           ChatSnapshot(
             conversation: conversation,
             messages: [
@@ -143,7 +143,7 @@ class FakeChatRepository implements ChatRepository {
     if (custom != null) {
       return custom(clientMessageId, text);
     }
-    return Future.value(
+    return Future.syncValue(
       _stored.putIfAbsent(
         clientMessageId,
         () => append([customerText(nextSeq, text), botText(nextSeq + 1, 'Got it: $text')]),
@@ -163,7 +163,7 @@ class FakeChatRepository implements ChatRepository {
     if (custom != null) {
       return custom(clientMessageId, action);
     }
-    return Future.value(
+    return Future.syncValue(
       _stored.putIfAbsent(
         clientMessageId,
         () => append([customerText(nextSeq, 'button'), botText(nextSeq + 1, 'Done')]),
